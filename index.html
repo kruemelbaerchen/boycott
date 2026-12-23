@@ -69,12 +69,11 @@ h1,h2,h3,p{margin:0}
 .fiche{position:absolute;left:0;right:0;bottom:0;padding:90px 20px 20px;color:#fff;background:linear-gradient(transparent,#1c1013e0 42%,#1c1013)}
 .carte.m .fiche,.carte.sp .fiche{height:124px;display:flex;align-items:center;padding:18px 20px;background:var(--encre)}
 .fiche h2{text-wrap:balance;font:400 clamp(30px,9vw,40px)/1.08 var(--titre)}
-.fiche h2 small{white-space:nowrap;font:600 22px/1 Figtree,sans-serif;margin-left:6px}
 .tampon{position:absolute;top:34px;font:400 42px/1 var(--titre);padding:8px 14px 10px;border-radius:8px;opacity:0;z-index:3}
 .tampon.b{left:18px;transform:rotate(-14deg);background:var(--encre);color:#fff}
 .tampon.p{right:18px;transform:rotate(14deg);background:var(--menthe);color:var(--vert)}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:14px}
-.actions button{min-height:60px;border-radius:30px;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;gap:9px}
+.actions button{min-height:60px;border-radius:30px;font-weight:800;font-size:clamp(14px,4.8vw,18px);white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:9px}
 .actions svg{width:22px;height:22px;flex:none}
 #btnP{background:#fff;color:var(--vert)}
 #btnB{background:var(--encre);color:#fff}
@@ -167,12 +166,6 @@ let cat = 'tout', partie = [], pos = 0, reps = [], occupe = false;
 
 const melange = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a };
 const bg = c => c.img ? `background-image:url('${c.img}')${c.pos ? `;background-position:${c.pos}` : ''}` : '';
-// Âge calculé le jour même
-const age = (c, j = new Date()) => {
-  if (!c.ne) return c.a;
-  const [a, m, d] = c.ne.split('-').map(Number);
-  return String(j.getFullYear() - a - (j.getMonth() + 1 < m || (j.getMonth() + 1 === m && j.getDate() < d) ? 1 : 0));
-};
 const montre = id => { for (const e of ['accueil','jeu','fin']) $(e).hidden = e !== id; $(id).scrollTop = 0 };
 
 // ---------- Accueil ----------
@@ -206,7 +199,7 @@ function htmlCarte(c, dessous) {
   return `<article class="carte ${kl(c)} ${c.img ? '' : 'sp'} ${dessous ? 'dessous' : ''}" ${dessous ? 'aria-hidden="true"' : ''}>
     ${c.img ? `<div class="img" style="${bg(c)}"></div>` : `<div class="sansphoto"><b>${esc(c.n)}</b></div>`}
     <span class="tampon b">BOYCOTT</span><span class="tampon p">ÇA PASSE</span>
-    <div class="fiche"><h2>${esc(c.n)}${c.a ? `<small>${esc(age(c))}</small>` : ''}</h2></div>
+    <div class="fiche"><h2>${esc(c.n)}</h2></div>
   </article>`;
 }
 function dessine() {
