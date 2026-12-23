@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Boycott ?</title>
+<meta name="description" content="Faut-il séparer l’homme de l’artiste, et le yaourt de l’actionnaire ?">
+<meta property="og:title" content="Boycott ?">
+<meta property="og:description" content="Faut-il séparer l’homme de l’artiste, et le yaourt de l’actionnaire ?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kruemelbaerchen.github.io/boycott/">
+<meta property="og:image" content="https://kruemelbaerchen.github.io/boycott/icone-512.png">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ff3b4e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-192.png">
+<style>
+@font-face{font-family:Anton;src:url(polices/anton-latin-ext.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:Anton;src:url(polices/anton-latin.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:Figtree;src:url(polices/figtree-latin-ext.woff2) format('woff2');font-weight:400 800;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:Figtree;src:url(polices/figtree-latin.woff2) format('woff2');font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+:root{--rouge:#ff3b4e;--encre:#1c1013;--blanc:#fff;--rose:#ffe1e3;--vert:#0b7a4b;--menthe:#c9f5de;--gris:#6d5a5e;
+  --titre:Anton,Impact,"Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;overflow:hidden}
+body{margin:0;position:fixed;inset:0;background:var(--rouge);color:var(--encre);font:16px/1.45 Figtree,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button,a{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--encre);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+#app{height:100%}
+.ecran{height:100%;display:flex;flex-direction:column;scrollbar-width:thin;scrollbar-color:#fff9 transparent;
+  padding:max(14px,env(safe-area-inset-top)) max(16px,calc(50% - 214px)) max(14px,env(safe-area-inset-bottom))}
+.logo{font:400 34px/1 var(--titre);color:#fff;display:flex;align-items:center;gap:10px;padding:0}
+.logo svg{width:34px;height:34px}
+
+/* accueil */
+#accueil{gap:clamp(8px,1.9vh,16px);overflow-y:auto}
+#accueil>*{flex:none}
+#accueil h1{font:400 clamp(54px,min(20.5vw,13vh),96px)/1 var(--titre);color:#fff;text-align:center;margin-top:4px}
+#accueil .acc{text-align:center;text-wrap:balance;color:var(--encre);font-weight:600;font-size:19px;line-height:1.35}
+#accueil .pile{flex:1 1 0;min-height:150px;position:relative;container-type:size}
+.pile .mini{position:absolute;left:50%;top:50%;height:min(76cqh,58cqw,260px);aspect-ratio:3/4;border-radius:16px;background:#fff center 20%/cover;border:5px solid #fff;box-shadow:0 10px 24px #7d071666}
+.pile .mini.m{background-size:76% auto;background-position:center;background-repeat:no-repeat}
+.pile b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-11deg);font:400 clamp(28px,min(11cqw,24cqh),50px)/1 var(--titre);background:var(--encre);color:#fff;padding:10px 16px 12px;border-radius:8px;z-index:4;white-space:nowrap}
+.choix{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.choix button{min-height:46px;border-radius:23px;background:#b3152a;color:#fff;font-weight:600;font-size:clamp(14px,4.1vw,16px);white-space:nowrap;padding:0 6px}
+.choix button[aria-pressed=true]{background:#fff;color:var(--encre)}
+.gros{min-height:58px;border-radius:29px;background:var(--encre);color:#fff;font-weight:800;font-size:19px;width:100%;flex:none}
+.lien{min-height:44px;color:var(--encre);font-weight:600;text-decoration:underline;text-underline-offset:3px;flex:none}
+
+/* jeu */
+.haut{display:flex;align-items:center;justify-content:space-between;min-height:44px}
+.haut .score{color:#fff;font:400 26px/1 var(--titre)}
+.barre{display:flex;gap:3px;margin:8px 0 12px}
+.barre i{flex:1;height:6px;border-radius:3px;background:#b3152a}
+.barre i.ok{background:#fff}.barre i.ko{background:var(--encre)}
+#paquet{flex:1;min-height:0;position:relative;touch-action:none;user-select:none;-webkit-user-select:none}
+.carte{position:absolute;inset:0;border-radius:20px;overflow:hidden;background:var(--encre);box-shadow:0 10px 26px #7d071655;cursor:grab;will-change:transform}
+.carte.dessous{transform:scale(.95) translateY(12px);cursor:default}
+.carte .img{position:absolute;inset:0;background:#fff center 18%/cover no-repeat}
+.carte.m .img{bottom:124px;background-size:contain;background-position:center;background-origin:content-box;padding:44px 40px 30px}
+.carte.m{background:var(--encre)}
+.sansphoto{position:absolute;inset:0 0 124px;display:grid;place-content:center;text-align:center;padding:24px;background:var(--rose);font-weight:600;color:var(--gris)}
+.sansphoto b{text-wrap:balance;overflow-wrap:anywhere;font:400 58px/1 var(--titre);color:var(--encre)}
+.carte.m .sansphoto{background:#fff}
+.fiche{position:absolute;left:0;right:0;bottom:0;padding:90px 20px 20px;color:#fff;background:linear-gradient(transparent,#1c1013e0 42%,#1c1013)}
+.carte.m .fiche,.carte.sp .fiche{height:124px;display:flex;align-items:center;padding:18px 20px;background:var(--encre)}
+.fiche h2{text-wrap:balance;font:400 clamp(30px,9vw,40px)/1.08 var(--titre)}
+.fiche h2 small{white-space:nowrap;font:600 22px/1 Figtree,sans-serif;margin-left:6px}
+.tampon{position:absolute;top:34px;font:400 42px/1 var(--titre);padding:8px 14px 10px;border-radius:8px;opacity:0;z-index:3}
+.tampon.b{left:18px;transform:rotate(-14deg);background:var(--encre);color:#fff}
+.tampon.p{right:18px;transform:rotate(14deg);background:var(--menthe);color:var(--vert)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:14px}
+.actions button{min-height:60px;border-radius:30px;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;gap:9px}
+.actions svg{width:22px;height:22px;flex:none}
+#btnP{background:#fff;color:var(--vert)}
+#btnB{background:var(--encre);color:#fff}
+.actions button:active{transform:scale(.96)}
+
+/* verdict */
+#verdict{position:fixed;inset:0;z-index:20;background:var(--encre);color:#fff;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#fff9 transparent;animation:monte .28s ease-out}
+#verdict.passe{background:var(--vert)}
+@keyframes monte{from{transform:translateY(100%)}}
+#verdict>div{max-width:460px;min-height:100%;margin:auto;display:flex;flex-direction:column;gap:14px;
+  padding:max(20px,env(safe-area-inset-top)) 20px max(16px,env(safe-area-inset-bottom))}
+#verdict h2{font:400 clamp(44px,min(14vw,11vh),66px)/1.17 var(--titre);text-wrap:balance}
+#verdict h3{font-size:25px;font-weight:800;line-height:1.2}
+#verdict .fait{font-size:19px;line-height:1.5;text-wrap:pretty}
+.themes{display:flex;flex-wrap:wrap;gap:6px}
+.themes span{background:var(--rose);color:var(--encre);font-size:15px;font-weight:600;border-radius:6px;padding:3px 9px}
+#verdict .pousse{flex:1;min-height:12px}
+#verdict.passe .themes span{background:var(--menthe)}
+#verdict .gros{background:var(--rouge);color:var(--encre);position:sticky;bottom:12px;box-shadow:0 0 0 14px var(--encre)}
+#verdict.passe .gros{background:#fff;box-shadow:0 0 0 14px var(--vert)}
+
+/* fin */
+#fin{overflow-y:auto;gap:14px}
+#fin>*{flex:none}
+#fin h2{font:400 clamp(44px,13vw,62px)/1.12 var(--titre);color:#fff}
+#fin .pts{font:400 clamp(96px,32vw,150px)/.9 var(--titre);color:var(--encre)}
+#fin .pts small{font-size:.38em;color:#fff}
+#fin .com{font-size:19px;font-weight:600;line-height:1.4}
+.recap{list-style:none;margin:0;padding:6px 16px;background:#fff;border-radius:18px}
+.recap li{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--rose)}
+.recap li:last-child{border:0}
+.recap .v{width:44px;height:44px;border-radius:50%;background:#fff center 18%/cover no-repeat;border:1px solid var(--rose);flex:none;display:grid;place-items:center;font:400 20px/1 var(--titre)}
+.recap .v.m{background-size:78% auto;background-position:center}
+.recap div{flex:1;line-height:1.25}.recap small{display:block;color:var(--gris);font-size:15px}
+.recap em{font-style:normal;font-weight:800;font-size:14px}
+.recap em.ko{color:#c4142a}.recap em.ok{color:var(--vert)}
+#credits{font-size:14px;text-align:center;overflow-wrap:anywhere}
+#credits summary{min-height:32px;cursor:pointer}
+#credits p{margin:6px 0}
+@media(max-height:640px){#verdict>div{gap:10px}#verdict h2{font-size:clamp(34px,8.5vh,46px)}#verdict h3{font-size:22px}#verdict .fait{font-size:17px;line-height:1.42}.carte.m .img{padding:26px 40px 16px}.actions button{min-height:50px}.gros{min-height:50px}.choix button{min-height:42px}.lien{min-height:36px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <main class="ecran" id="accueil">
+    <h1>Boycott ?</h1>
+    <p class="acc">Faut-il séparer l’homme de l’artiste, et le yaourt de l’actionnaire ?</p>
+    <div class="pile" id="pile" aria-hidden="true"></div>
+    <div class="choix" id="choix" role="group" aria-label="Choisir les cartes"></div>
+    <button class="gros" id="go">Commencer à juger</button>
+  </main>
+
+  <main class="ecran" id="jeu" hidden>
+    <div class="haut">
+      <button class="logo" id="quitter" aria-label="Retour à l’accueil"><svg viewBox="0 0 40 40"><path d="M20 35C8 26 4 20 4 13.500A8.500 8.500 0 0 1 20 9a8.500 8.500 0 0 1 16 4.500C36 20 32 26 20 35Z" fill="#fff"/><path d="M5 35 35 5" stroke="#1c1013" stroke-width="5.500" stroke-linecap="round"/></svg>Boycott ?</button>
+      <span class="score" id="score"></span>
+    </div>
+    <div class="barre" id="barre"></div>
+    <div id="paquet"></div>
+    <div class="actions">
+      <button id="btnP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5 5L20 6"/></svg>Ça passe</button>
+      <button id="btnB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M6 18 18 6"/></svg>Boycott !</button>
+    </div>
+  </main>
+
+  <main class="ecran" id="fin" hidden></main>
+</div>
+<section id="verdict" role="dialog" aria-modal="true" aria-labelledby="vTitre" hidden></section>
+
+<script src="cartes.js"></script>
+<script>
+{
+// ---------- Réglages ----------
+const PAR_PARTIE = 15;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CATS = [['tout','Tout mélanger'],['m','Marques'],['p','Célébrités'],['x','Culture et quotidien']];
+const THEMES = { env: 'Environnement', fem: 'Violences et sexisme', rac: 'Racisme et antisémitisme', ext: 'Extrême droite', dic: 'Dictatures', gue: 'Guerre et crimes de guerre', lgb: 'LGBTphobie', dh: 'Droits humains', enf: 'Protection de l’enfance', tax: 'Fraude et blanchiment', jus: 'Justice', soc: 'Droits des salariés', ani: 'Cause animale', men: 'Tromperie', dat: 'Vie privée', fri: 'Argent et pouvoir', vio: 'Violence',
+  fe: 'Féminisme', co: 'Courage', so: 'Solidarité', ec: 'Écologie', lg: 'Droits LGBT', hu: 'Droits humains', eq: 'Juste prix', sc: 'Sciences', sa: 'Santé', info: 'Information libre', paix: 'Paix' };
+const kl = c => c.t === 'm' || c.lg ? 'm' : c.t;   // logo : affiché en entier ; photo : plein cadre
+const parId = Object.fromEntries(CARTES.map(c => [c.id, c]));
+
+// Mémoire de ce téléphone : cartes déjà vues
+const lire = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } };
+const ecrire = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} };
+let vues = lire('boycott_vues', []);
+let cat = 'tout', partie = [], pos = 0, reps = [], occupe = false;
+
+const melange = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a };
+const bg = c => c.img ? `background-image:url('${c.img}')${c.pos ? `;background-position:${c.pos}` : ''}` : '';
+// Âge calculé le jour même (personnes : date de naissance ; marques : année de création)
+const age = (c, j = new Date()) => {
+  if (c.an) return c.a.replace(/^\d+/, j.getFullYear() - c.an);
+  if (!c.ne) return c.a;
+  const [a, m, d] = c.ne.split('-').map(Number);
+  return String(j.getFullYear() - a - (j.getMonth() + 1 < m || (j.getMonth() + 1 === m && j.getDate() < d) ? 1 : 0));
+};
+const montre = id => { for (const e of ['accueil','jeu','fin']) $(e).hidden = e !== id; $(id).scrollTop = 0 };
+
+// ---------- Accueil ----------
+function accueil() {
+  montre('accueil');
+  const rot = [-16, 13, -3], dx = [-88, -14, -50], ph = t => melange(CARTES.filter(c => c.t === t && c.v && /jpg$/.test(c.img))), a = [...ph('p').slice(0, 2), ph('x')[0]];
+  $('pile').innerHTML = a.map((c, i) => `<div class="mini ${kl(c)}" style="${bg(c)};transform:translate(${dx[i]}%,-50%) rotate(${rot[i]}deg)"></div>`).join('') + '<b>Ou ça passe ?</b>';
+  $('choix').innerHTML = CATS.map(([k, n]) => `<button data-c="${k}" aria-pressed="${k === cat}">${n}</button>`).join('');
+}
+$('choix').onclick = e => { const b = e.target.closest('button'); if (!b) return; cat = b.dataset.c; for (const x of $('choix').children) x.setAttribute('aria-pressed', x === b) };
+
+// ---------- Tirage : d'abord les cartes jamais vues, toujours quelques « ça passe » ----------
+function tirer() {
+  const pool = t => melange(CARTES.filter(c => c.t === t)).sort((a, b) => vues.lastIndexOf(a.id) - vues.lastIndexOf(b.id));
+  const quotas = cat === 'tout' ? { m: 6, p: 6, x: 3 } : { [cat]: PAR_PARTIE };
+  let r = [];
+  for (const [t, n] of Object.entries(quotas)) {
+    const p = pool(t), nbP = Math.max(1, Math.round(n * (.22 + Math.random() * .22)));   // nombre variable, pour garder le suspense
+    const oui = p.filter(c => !c.v).slice(0, nbP);
+    r.push(...oui, ...p.filter(c => c.v).slice(0, n - oui.length));
+  }
+  return melange(r);
+}
+function commencer() {
+  partie = tirer(); pos = 0; reps = []; occupe = false;
+  montre('jeu'); dessine();
+}
+
+// ---------- Cartes ----------
+function htmlCarte(c, dessous) {
+  return `<article class="carte ${kl(c)} ${c.img ? '' : 'sp'} ${dessous ? 'dessous' : ''}" ${dessous ? 'aria-hidden="true"' : ''}>
+    ${c.img ? `<div class="img" style="${bg(c)}"></div>` : `<div class="sansphoto"><b>${esc(c.n)}</b></div>`}
+    <span class="tampon b">BOYCOTT</span><span class="tampon p">ÇA PASSE</span>
+    <div class="fiche"><h2>${esc(c.n)}${c.a ? `<small>${esc(age(c))}</small>` : ''}</h2></div>
+  </article>`;
+}
+function dessine() {
+  const c = partie[pos], s = partie[pos + 1];
+  $('score').textContent = `${reps.filter(r => r.ok).length} / ${partie.length}`;
+  $('barre').innerHTML = partie.map((_, i) => `<i class="${reps[i] ? (reps[i].ok ? 'ok' : 'ko') : ''}"></i>`).join('');
+  $('paquet').innerHTML = (s ? htmlCarte(s, true) : '') + htmlCarte(c);
+  const t = partie[pos + 2]; if (t?.img) new Image().src = t.img;
+  glisse($('paquet').lastElementChild);
+}
+function glisse(el) {
+  let x0 = null, y0 = 0, dx = 0, t0 = 0;
+  const [tb, tp] = el.querySelectorAll('.tampon');
+  el.onpointerdown = e => { if (occupe) return; x0 = e.clientX; y0 = e.clientY; dx = 0; t0 = e.timeStamp; el.setPointerCapture(e.pointerId); el.style.transition = 'none' };
+  el.onpointermove = e => {
+    if (x0 === null) return;
+    dx = e.clientX - x0;
+    el.style.transform = `translate(${dx}px,${(e.clientY - y0) * .3}px) rotate(${dx * .06}deg)`;
+    tb.style.opacity = Math.min(1, Math.max(0, dx / 90)); tp.style.opacity = Math.min(1, Math.max(0, -dx / 90));
+  };
+  el.onpointerup = el.onpointercancel = e => {
+    if (x0 === null) return; x0 = null;
+    const vite = Math.abs(dx) > 40 && Math.abs(dx) / (e.timeStamp - t0) > .6;
+    if (e.type === 'pointerup' && (Math.abs(dx) > 100 || vite)) return repondre(dx > 0);
+    el.style.transition = 'transform .25s'; el.style.transform = ''; tb.style.opacity = tp.style.opacity = 0;
+  };
+}
+function repondre(boycott) {
+  if (occupe || $('jeu').hidden) return; occupe = true;
+  const c = partie[pos], el = $('paquet').lastElementChild, ok = boycott === !!c.v;
+  reps.push({ id: c.id, boycott, ok });
+  vues = vues.filter(i => i !== c.id).concat(c.id); ecrire('boycott_vues', vues);
+  el.querySelector(boycott ? '.tampon.b' : '.tampon.p').style.opacity = 1;
+  el.style.transition = 'transform .32s ease-in';
+  el.style.transform = `translate(${boycott ? 130 : -130}%,-20px) rotate(${boycott ? 24 : -24}deg)`;
+  setTimeout(() => verdict(c), 300);
+}
+
+// ---------- Verdict ----------
+function verdict(c) {
+  const v = $('verdict');
+  v.className = c.v ? '' : 'passe';
+  v.innerHTML = `<div>
+    <span class="pousse"></span>
+    <h2 id="vTitre">${c.att ? 'Boycott à titre conservatoire' : c.v ? 'It’s a boycott !' : c.top ? 'Ça passe. Avec les honneurs !' : 'Ça passe… pour l’instant'}</h2>
+    <h3>${esc(c.n)}</h3>
+    ${c.th?.length ? `<p class="themes">${c.th.map(t => `<span>${THEMES[t]}</span>`).join('')}</p>` : ''}
+    <p class="fait">${esc(c.f).replace(/ ([»!?:;])/g, '\u00a0$1').replace(/« /g, '«\u00a0')}</p>
+    <span class="pousse"></span>
+    <button class="gros" id="suite">${pos + 1 < partie.length ? 'Au suivant' : 'Voir mon jugement'}</button></div>`;
+  v.hidden = false; v.scrollTop = 0; $('suite').onclick = suite; $('suite').focus({ preventScroll: true });
+}
+function suite() {
+  if ($('verdict').hidden) return;
+  $('verdict').hidden = true; occupe = false; pos++;
+  pos < partie.length ? dessine() : fin();
+}
+
+// ---------- Fin ----------
+const RANGS = [
+  [1, 'Autorité suprême du boycott', 'Sans faute. Tu ne manges plus rien, tu n’écoutes plus rien, tu ne pars nulle part. Bravo.'],
+  [.8, 'Camarade exemplaire', 'Presque irréprochable. On va quand même vérifier tes placards.'],
+  [.6, 'Militantisme du dimanche', 'Tu signes les pétitions, mais tu commandes sur Amazon en cachette.'],
+  [.35, 'Complice du système', 'Tu as « oublié » de boycotter pas mal de monde. Pratique, l’oubli.'],
+  [0, 'Actionnaire majoritaire', 'À ce niveau, ce n’est plus de l’ignorance, c’est un portefeuille.']
+];
+function lignes(l) {
+  return `<ul class="recap">${l.map(({ c, d, ok }) => `<li><span class="v ${kl(c)}" style="${bg(c)}">${c.img ? '' : esc(c.n.replace(/^(La|Le|Les|L’) ?/, '')[0])}</span><div><b>${esc(c.n)}</b><small>${esc(d)}</small></div>${ok === undefined ? '' : `<em class="${ok ? 'ok' : 'ko'}">${ok ? 'Juste' : 'Raté'}</em>`}</li>`).join('')}</ul>`;
+}
+function fin() {
+  const n = reps.filter(r => r.ok).length, [, titre, com] = RANGS.find(r => n / partie.length >= r[0]);
+  montre('fin');
+  $('fin').innerHTML = `<p class="pts">${n}<small> / ${partie.length}</small></p><h2>${titre}</h2><p class="com">${com}</p>
+    <button class="gros" id="rejouer">Juger encore</button>
+    <button class="lien" id="partager">Partager ma honte</button>
+    ${lignes(reps.map(r => ({ c: parId[r.id], ok: r.ok, d: parId[r.id].v ? 'À boycotter' : 'Ça passe' })))}
+    <button class="lien" id="retour">Retour à l’accueil</button>
+    <details id="credits"><summary>Crédits photos</summary>${CARTES.filter(c => c.cr).map(c => `<p><a href="${esc(c.cu)}" target="_blank" rel="noopener">${esc(c.n)}</a> : ${esc(c.cr)}</p>`).join('')}</details>`;
+  $('rejouer').onclick = commencer; $('retour').onclick = accueil;
+  $('partager').onclick = async () => {
+    const texte = `Boycott ? ${n}/${partie.length}, « ${titre} ». Et toi, tu laisses passer quoi ?`, url = location.protocol.startsWith('http') ? location.href.split('#')[0] : '';
+    try { if (navigator.share) return await navigator.share({ text: texte, url: url || undefined }) } catch (e) { if (e.name === 'AbortError') return }
+    try { await navigator.clipboard.writeText(`${texte} ${url}`.trim()); $('partager').textContent = 'Copié. Assume maintenant.' } catch { $('partager').textContent = texte }
+  };
+}
+
+$('go').onclick = commencer; $('quitter').onclick = accueil;
+$('btnB').onclick = () => repondre(true); $('btnP').onclick = () => repondre(false);
+addEventListener('keydown', e => {
+  if ($('jeu').hidden) return;
+  if (!$('verdict').hidden) { if (e.key === 'ArrowRight') suite(); return }
+  if (e.key === 'ArrowRight') repondre(true); if (e.key === 'ArrowLeft') repondre(false);
+});
+accueil();
+}
+</script>
+</body>
+</html>
