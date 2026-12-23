@@ -167,9 +167,8 @@ let cat = 'tout', partie = [], pos = 0, reps = [], occupe = false;
 
 const melange = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a };
 const bg = c => c.img ? `background-image:url('${c.img}')${c.pos ? `;background-position:${c.pos}` : ''}` : '';
-// Âge calculé le jour même (personnes : date de naissance ; marques : année de création)
+// Âge calculé le jour même
 const age = (c, j = new Date()) => {
-  if (c.an) return c.a.replace(/^\d+/, j.getFullYear() - c.an);
   if (!c.ne) return c.a;
   const [a, m, d] = c.ne.split('-').map(Number);
   return String(j.getFullYear() - a - (j.getMonth() + 1 < m || (j.getMonth() + 1 === m && j.getDate() < d) ? 1 : 0));
