@@ -153,7 +153,7 @@ const PAR_PARTIE = 15;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CATS = [['tout','Tout mélanger'],['m','Marques'],['p','Célébrités'],['x','Culture et quotidien']];
-const THEMES = { env: 'Environnement', fem: 'Violences et sexisme', rac: 'Racisme et antisémitisme', ext: 'Extrême droite', dic: 'Dictatures', gue: 'Guerre', sex: 'Sexisme', met: 'Débat MeToo', cyb: 'Cyberharcèlement', lgb: 'LGBTphobie', dh: 'Droits humains', enf: 'Protection de l’enfance', tax: 'Fraude et blanchiment', jus: 'Justice', soc: 'Droits des salariés', ani: 'Cause animale', men: 'Tromperie', dat: 'Vie privée', fri: 'Argent et pouvoir', vio: 'Violence',
+const THEMES = { env: 'Environnement', fem: 'Violences et sexisme', rac: 'Racisme et antisémitisme', ext: 'Extrême droite', dic: 'Dictatures', gue: 'Guerre', sex: 'Sexisme', met: 'Débat MeToo', cyb: 'Cyberharcèlement', lgb: 'LGBTphobie', dh: 'Droits humains', enf: 'Protection de l’enfance', tax: 'Fraude et blanchiment', imp: 'Impôts', jus: 'Justice', soc: 'Droits des salariés', ani: 'Cause animale', men: 'Tromperie', dat: 'Vie privée', fri: 'Argent et pouvoir', vio: 'Violence',
   fe: 'Féminisme', co: 'Courage', so: 'Solidarité', ec: 'Écologie', lg: 'Droits LGBT', hu: 'Droits humains', eq: 'Juste prix', sc: 'Sciences', sa: 'Santé', info: 'Information libre', paix: 'Paix' };
 const kl = c => c.t === 'm' || c.lg ? 'm' : c.t;   // logo : affiché en entier ; photo : plein cadre
 const parId = Object.fromEntries(CARTES.map(c => [c.id, c]));
