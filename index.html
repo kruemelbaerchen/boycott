@@ -154,7 +154,7 @@ const PAR_PARTIE = 15;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CATS = [['tout','Tout mélanger'],['m','Marques'],['p','Célébrités'],['x','Culture et quotidien']];
-const THEMES = { env: 'Environnement', fem: 'Violences et sexisme', rac: 'Racisme et antisémitisme', ext: 'Extrême droite', dic: 'Dictatures', gue: 'Guerre et crimes de guerre', lgb: 'LGBTphobie', dh: 'Droits humains', enf: 'Protection de l’enfance', tax: 'Fraude et blanchiment', jus: 'Justice', soc: 'Droits des salariés', ani: 'Cause animale', men: 'Tromperie', dat: 'Vie privée', fri: 'Argent et pouvoir', vio: 'Violence',
+const THEMES = { env: 'Environnement', fem: 'Violences et sexisme', rac: 'Racisme et antisémitisme', ext: 'Extrême droite', dic: 'Dictatures', gue: 'Guerre', sex: 'Sexisme', met: 'Débat MeToo', cyb: 'Cyberharcèlement', lgb: 'LGBTphobie', dh: 'Droits humains', enf: 'Protection de l’enfance', tax: 'Fraude et blanchiment', jus: 'Justice', soc: 'Droits des salariés', ani: 'Cause animale', men: 'Tromperie', dat: 'Vie privée', fri: 'Argent et pouvoir', vio: 'Violence',
   fe: 'Féminisme', co: 'Courage', so: 'Solidarité', ec: 'Écologie', lg: 'Droits LGBT', hu: 'Droits humains', eq: 'Juste prix', sc: 'Sciences', sa: 'Santé', info: 'Information libre', paix: 'Paix' };
 const kl = c => c.t === 'm' || c.lg ? 'm' : c.t;   // logo : affiché en entier ; photo : plein cadre
 const parId = Object.fromEntries(CARTES.map(c => [c.id, c]));
@@ -191,7 +191,7 @@ function tirer() {
   const quotas = cat === 'tout' ? { m: 6, p: 6, x: 3 } : { [cat]: PAR_PARTIE };
   let r = [];
   for (const [t, n] of Object.entries(quotas)) {
-    const p = pool(t), nbP = Math.max(1, Math.round(n * (.22 + Math.random() * .22)));   // nombre variable, pour garder le suspense
+    const p = pool(t), nbP = Math.max(1, n - p.filter(c => c.v).length, Math.round(n * (.22 + Math.random() * .22)));   // nombre variable, pour garder le suspense
     const oui = p.filter(c => !c.v).slice(0, nbP);
     r.push(...oui, ...p.filter(c => c.v).slice(0, n - oui.length));
   }
